@@ -3,7 +3,7 @@ name: Build Android AAB
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, neon-sprint-build]
 
 jobs:
   build:
