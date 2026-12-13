@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2309051e%22/><path d=%22M16 46V18h8l16 17V18h8v28h-8L24 29v17z%22 fill=%22%2366f2ff%22/></svg>">
+  <title>Neon Sprint</title>
+  <style>:root{--ink:#eefaff;--cyan:#66f2ff;--pink:#ff4fc7;--yellow:#ffe66d}*{box-sizing:border-box}html,body{width:100%;height:100%;color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;background:#09051e;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}#game{background:radial-gradient(circle at 72% 18%,#ff4fc72b,#0000 18rem),linear-gradient(#17104a 0%,#0b0928 58%,#09051e 100%);width:100%;height:100%;min-height:480px;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block}.hud{z-index:3;pointer-events:none;justify-content:space-between;align-items:flex-start;display:flex;position:absolute;top:22px;left:26px;right:26px}.side-panel{z-index:4;pointer-events:none;width:210px;position:absolute;top:82px;left:26px}.panel{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#09051ea8;border:1px solid #eefaff1c;border-radius:14px;margin-bottom:9px;padding:11px 12px}.panel-head{color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:9px;font-weight:900;display:flex}.panel-head span{color:var(--yellow)}.task{color:#eefaffb8;grid-template-columns:1fr auto;gap:8px;margin-top:5px;font-size:11px;display:grid}.task b{color:var(--ink);font-size:10px}.progress{background:#eefaff17;border-radius:99px;grid-column:1/-1;height:3px;overflow:hidden}.progress i{border-radius:inherit;background:var(--cyan);width:0;height:100%;transition:width .25s;display:block;box-shadow:0 0 8px #66f2ff99}.event-panel{border-color:#ffe66d29}.event-panel .panel-head{color:var(--yellow)}.level{z-index:3;text-align:right;color:#eefaff8c;letter-spacing:.18em;pointer-events:none;font-size:10px;font-weight:900;position:absolute;bottom:22px;right:26px}.level strong{color:var(--cyan);letter-spacing:.04em;font-size:24px;display:block}.brand{letter-spacing:.22em;color:#eefaffb8;text-transform:uppercase;font-size:12px;font-weight:900}.brand strong{color:var(--cyan);letter-spacing:.08em;text-shadow:0 0 18px #66f2ff8c;margin-top:3px;font-size:20px;display:block}.score{text-align:right;letter-spacing:.16em;color:#eefaffa6;font-size:12px;font-weight:800}.score b{color:var(--yellow);letter-spacing:.02em;text-shadow:0 0 20px #ffe66d59;margin-top:2px;font-size:clamp(30px,5vw,44px);line-height:1;display:block}.overlay{z-index:5;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:#08051e47;place-items:center;padding:24px;transition:opacity .18s;display:grid;position:absolute;inset:0}.overlay.hidden{opacity:0;pointer-events:none}.overlay.level-gate{background:#08051eb8}.card{text-align:center;width:min(520px,100vw - 40px)}.eyebrow{color:var(--pink);letter-spacing:.28em;text-transform:uppercase;margin:0 0 10px;font-size:12px;font-weight:900}h1{letter-spacing:-.075em;text-transform:uppercase;text-shadow:8px 8px #ff4fc729,0 0 30px #66f2ff2e;margin:0;font-size:clamp(52px,11vw,96px);line-height:.82}h1 span{color:#0000;-webkit-text-stroke:2px var(--cyan);text-shadow:0 0 28px #66f2ff59;display:block}.card p{color:#eefaffb8;max-width:390px;margin:22px auto 26px;font-size:15px;line-height:1.6}.key{min-width:30px;height:30px;color:var(--ink);background:#eefaff14;border:1px solid #eefaff42;border-radius:8px;place-items:center;margin:0 3px;font-size:12px;font-weight:900;display:inline-grid;box-shadow:0 4px #0000002e}button{background:var(--cyan);color:#09051e;font:inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0;border-radius:999px;padding:15px 28px;font-size:14px;font-weight:950;box-shadow:0 10px 34px #66f2ff38}button:active{transform:translateY(2px)}button:disabled{cursor:wait;opacity:.72}.best{color:#eefaff7a;letter-spacing:.16em;margin-top:18px;font-size:11px;font-weight:800;display:block}@media (width<=700px){.hud{top:14px;left:14px;right:14px}.side-panel{width:160px;top:66px;left:14px}.side-panel .panel:not(.event-panel){display:none}.event-panel{padding:9px 10px}.event-panel .task{grid-template-columns:1fr auto}.level{bottom:14px;right:14px}}</style>
+  <script type="module" crossorigin src="/assets/index-CX3dJwwn.js"></script>
+</head>
+<body>
+  <script>
+    window.NEON_AD_CONFIG = {
+      rewardedAndroid: 'ca-app-pub-3940256099942544/5224354917'
+    };
+  </script>
+  <main id="game">
+    <canvas id="canvas" aria-label="Neon Sprint oyun alanı"></canvas>
+    <div class="hud">
+      <div class="brand">Neon<strong>SPRINT</strong></div>
+      <div class="score">SKOR<b id="score">0000</b></div>
+    </div>
+    <aside class="side-panel">
+      <section class="panel event-panel">
+        <div class="panel-head">Günlük Etkinlik <span id="event-time">12:48:22</span></div>
+        <div class="task"><span>Kristal Yağmuru</span><b>x2</b></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">Görevler <span id="task-count">0/3</span></div>
+        <div class="task" data-task="crystal">
+          <span>5 kristal topla</span><b id="crystal-task">0/5</b>
+          <div class="progress"><i id="crystal-bar"></i></div>
+        </div>
+        <div class="task" data-task="time">
+          <span>30 sn koş</span><b id="time-task">0/30</b>
+          <div class="progress"><i id="time-bar"></i></div>
+        </div>
+        <div class="task" data-task="level">
+          <span>Seviye 3'e ulaş</span><b id="level-task">1/3</b>
+          <div class="progress"><i id="level-bar"></i></div>
+        </div>
+      </section>
+    </aside>
+    <div class="level">BÖLÜM<strong id="level">01</strong></div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <p class="eyebrow" id="eyebrow">Geceye Hazır Mısın?</p>
+        <h1 id="title">NEON <span>SPRINT</span></h1>
+        <p id="message">Engellere atla, kristalleri topla. <span class="key">BOŞLUK</span> veya ekrana dokun.</p>
+        <button id="start">Koşmaya Başla</button>
+        <span class="best" id="best">EN İYİ: 0000</span>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('overlay');
+      const startButton = document.getElementById('start');
+      const scoreEl = document.getElementById('score');
+      const bestEl = document.getElementById('best');
+      const eyebrow = document.getElementById('eyebrow');
+      const title = document.getElementById('title');
+      const message = document.getElementById('message');
+      const levelEl = document.getElementById('level');
+      const eventTime = document.getElementById('event-time');
+      const crystalTask = document.getElementById('crystal-task');
+      const crystalBar = document.getElementById('crystal-bar');
+      const timeTask = document.getElementById('time-task');
+      const timeBar = document.getElementById('time-bar');
+      const levelTask = document.getElementById('level-task');
+      const levelBar = document.getElementById('level-bar');
+      const taskCount = document.getElementById('task-count');
+
+      let w = 0, h = 0, dpr = 1, ground = 0;
+      let running = false, last = 0, time = 0, speed = 420, score = 0, best = Number(localStorage.getItem('neon-sprint-best') || 0);
+      let shake = 0;
+      let obstacles = [], crystals = [], particles = [];
+      let nextObstacle = 0, nextCrystal = 0;
+      let currentLevel = 1, gatedLevel = 0, gatePending = false, adLoading = false;
+      let crystalsCollected = 0, completedTasks = 0;
+
+      const runner = { x: 170, y: 0, w: 44, h: 68, vy: 0, grounded: true, frame: 0 };
+
+      bestEl.textContent = 'EN İYİ: ' + String(best).padStart(4, '0');
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = innerWidth;
+        h = innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ground = h * (h < 600 ? .76 : .74);
+        runner.x = Math.max(70, Math.min(170, w * .18));
+        if (runner.y === 0) runner.y = ground - runner.h;
+      }
+
+      function reset() {
+        score = 0;
+        speed = 420;
+        time = 0;
+        shake = 0;
+        obstacles = [];
+        crystals = [];
+        particles = [];
+        nextObstacle = 850;
+        nextCrystal = 400;
+        currentLevel = 1;
+        gatedLevel = 0;
+        gatePending = false;
+        crystalsCollected = 0;
+        levelEl.textContent = '01';
+        runner.y = ground - runner.h;
+        runner.vy = 0;
+        runner.grounded = true;
+        scoreEl.textContent = '0000';
+        updateTasks();
+      }
+
+      function start() {
+        reset();
+        running = true;
+        overlay.classList.remove('level-gate');
+        overlay.classList.add('hidden');
+        last = performance.now();
+        requestAnimationFrame(loop);
+      }
+
+      function jump() {
+        if (!running) {
+          start();
+          return;
+        }
+        if (runner.grounded) {
+          runner.vy = -760;
+          runner.grounded = false;
+          burst(runner.x + 22, runner.y + runner.h, 8, '#66f2ff');
+        }
+      }
+
+      function burst(x, y, count, color) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = 70 + Math.random() * 220;
+          particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: .35 + Math.random() * .45, max: .8, color, size: 2 + Math.random() * 4 });
+        }
+      }
+
+      function spawnObstacle() {
+        const type = Math.random();
+        if (type < .44) {
+          obstacles.push({ x: w + 40, y: ground - 48, w: 34, h: 48, type: 'cone' });
+        } else if (type < .82) {
+          obstacles.push({ x: w + 40, y: ground - 70, w: 54, h: 70, type: 'barrier' });
+        } else {
+          obstacles.push({ x: w + 40, y: ground - 105, w: 34, h: 105, type: 'tower' });
+        }
+      }
+
+      function spawnCrystal() {
+        const base = ground - 70 - Math.random() * 145;
+        const count = 1 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < count; i++) {
+          crystals.push({ x: w + 50 + i * 42, y: base - Math.sin(i / Math.max(1, count - 1) * Math.PI) * 28, r: 12, spin: Math.random() * 6 });
+        }
+      }
+
+      function rectsOverlap(a, b) {
+        const pad = 7;
+        return a.x + pad < b.x + b.w && a.x + a.w - pad > b.x &&
+               a.y + pad < b.y + b.h && a.y + a.h - pad > b.y;
+      }
+
+      function endGame() {
+        running = false;
+        shake = 14;
+        burst(runner.x + runner.w / 2, runner.y + runner.h / 2, 26, '#ff4fc7');
+        best = Math.max(best, Math.floor(score));
+        localStorage.setItem('neon-sprint-best', best);
+        scoreEl.textContent = String(Math.floor(score)).padStart(4, '0');
+        bestEl.textContent = 'EN İYİ: ' + String(best).padStart(4, '0');
+        eyebrow.textContent = 'Koşu Tamamlandı';
+        title.innerHTML = 'OYUN <span>BİTTİ</span>';
+        message.textContent = 'Tekrar dene ve en yüksek skoru kır!';
+        startButton.textContent = 'Tekrar Koş';
+        setTimeout(() => overlay.classList.remove('hidden'), 260);
+      }
+
+      function updateTasks() {
+        crystalTask.textContent = Math.min(crystalsCollected, 5) + '/5';
+        crystalBar.style.width = Math.min(100, crystalsCollected / 5 * 100) + '%';
+
+        const seconds = Math.min(30, Math.floor(time));
+        timeTask.textContent = seconds + '/30';
+        timeBar.style.width = seconds / 30 * 100 + '%';
+
+        const levelProgress = Math.min(3, currentLevel);
+        levelTask.textContent = levelProgress + '/3';
+        levelBar.style.width = levelProgress / 3 * 100 + '%';
+
+        const completed = (crystalsCollected >= 5 ? 1 : 0) +
+          (time >= 30 ? 1 : 0) +
+          (currentLevel >= 3 ? 1 : 0);
+        if (completed !== completedTasks) {
+          completedTasks = completed;
+          burst(runner.x + runner.w / 2, runner.y, 18, '#ffe66d');
+        }
+        taskCount.textContent = completed + '/3';
+      }
+
+      function showLevelGate(level) {
+        gatePending = true;
+        gatedLevel = level;
+        running = false;
+        eyebrow.textContent = 'Yeni Bölüm Kilitli';
+        title.innerHTML = 'BÖLÜM ' + String(level).padStart(2, '0') + ' <span>HAZIR MI?</span>';
+        message.textContent = 'Zorluk artıyor. Bölümü açmak için ödüllü reklamı tamamla.';
+        startButton.textContent = 'Reklam İzle & Devam Et';
+        overlay.classList.add('level-gate');
+        overlay.classList.remove('hidden');
+      }
+
+      // Reklam sağlayıcısını bağlamak için window.NeonAds.showRewarded(adId) fonksiyonunu tanımlayın.
+      function showRewardedAd() {
+        if (adLoading) return;
+        adLoading = true;
+        startButton.disabled = true;
+        startButton.textContent = 'Reklam Yükleniyor...';
+
+        const ads = window.NeonAds;
+        const finish = () => {
+          adLoading = false;
+          startButton.disabled = false;
+          overlay.classList.remove('level-gate');
+          gatePending = false;
+          running = true;
+          last = performance.now();
+          startButton.textContent = 'Koşmaya Devam Et';
+          overlay.classList.add('hidden');
+          requestAnimationFrame(loop);
+        };
+
+        if (ads && typeof ads.showRewarded === 'function') {
+          Promise.resolve(ads.showRewarded('level_unlock_' + gatedLevel))
+            .then(finish)
+            .catch(() => {
+              adLoading = false;
+              startButton.disabled = false;
+              startButton.textContent = 'Tekrar Dene';
+            });
+        } else {
+          // Gerçek reklam SDK'sı eklenene kadar demo geri sayımı.
+          let remaining = 3;
+          startButton.textContent = 'Demo Reklam ' + remaining;
+          const timer = setInterval(() => {
+            remaining--;
+            if (remaining > 0) {
+              startButton.textContent = 'Demo Reklam ' + remaining;
+            } else {
+              clearInterval(timer);
+              finish();
+            }
+          }, 1000);
+        }
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min((now - last) / 1000, .032);
+        last = now;
+        time += dt;
+        speed += dt * 4.2;
+        score += dt * (speed / 10);
+        scoreEl.textContent = String(Math.floor(score)).padStart(4, '0');
+
+        const nextLevel = Math.floor(score / 500) + 1;
+        if (nextLevel > currentLevel) {
+          currentLevel = nextLevel;
+          levelEl.textContent = String(currentLevel).padStart(2, '0');
+          if (currentLevel > 1 && currentLevel % 2 === 0 && gatedLevel < currentLevel) {
+            showLevelGate(currentLevel);
+            updateTasks();
+            return;
+          }
+        }
+        updateTasks();
+
+        runner.vy += 2100 * dt;
+        runner.y += runner.vy * dt;
+        if (runner.y >= ground - runner.h) {
+          runner.y = ground - runner.h;
+          runner.vy = 0;
+          runner.grounded = true;
+        }
+        runner.frame += dt * (running ? 12 : 2);
+
+        nextObstacle -= speed * dt;
+        if (nextObstacle <= 0) {
+          spawnObstacle();
+          nextObstacle = 680 + Math.random() * 760 - Math.min(220, speed - 420);
+        }
+        nextCrystal -= speed * dt;
+        if (nextCrystal <= 0) {
+          spawnCrystal();
+          nextCrystal = 900 + Math.random() * 1600;
+        }
+
+        for (const o of obstacles) o.x -= speed * dt;
+        for (const c of crystals) { c.x -= speed * dt; c.spin += dt * 5; }
+        obstacles = obstacles.filter(o => o.x + o.w > -60);
+        crystals = crystals.filter(c => c.x > -40);
+
+        for (const o of obstacles) {
+          if (rectsOverlap(runner, o)) {
+            endGame();
+            break;
+          }
+        }
+        for (let i = crystals.length - 1; i >= 0; i--) {
+          const c = crystals[i];
+          const cx = runner.x + runner.w / 2, cy = runner.y + runner.h / 2;
+          if (Math.hypot(c.x - cx, c.y - cy) < c.r + 24) {
+            score += 150;
+            crystalsCollected++;
+            burst(c.x, c.y, 12, '#ffe66d');
+            crystals.splice(i, 1);
+          }
+        }
+
+        for (const p of particles) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 500 * dt;
+        }
+        particles = particles.filter(p => p.life > 0);
+        shake *= .82;
+        draw();
+        if (running) requestAnimationFrame(loop);
+      }
+
+      function draw() {
+        ctx.save();
+        if (shake > .2) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+
+        ctx.clearRect(-20, -20, w + 40, h + 40);
+        drawSky();
+        drawCity();
+        drawGround();
+        drawCrystals();
+        drawObstacles();
+        drawRunner();
+        drawParticles();
+        ctx.restore();
+      }
+
+      function drawSky() {
+        ctx.save();
+        ctx.globalAlpha = .42;
+        ctx.fillStyle = '#66f2ff';
+        for (let i = 0; i < 38; i++) {
+          const x = (i * 137 + 40) % w;
+          const y = 45 + ((i * 83) % Math.max(180, ground - 100));
+          const twinkle = .35 + Math.sin(time * 2 + i) * .25;
+          ctx.globalAlpha = Math.max(.12, twinkle);
+          ctx.fillRect(x, y, i % 5 === 0 ? 2 : 1, i % 5 === 0 ? 2 : 1);
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = .2;
+        ctx.strokeStyle = '#8f87c8';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 8; i++) {
+          const y = ground - 200 - i * 22;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y - i * 5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawCity() {
+        ctx.save();
+        ctx.fillStyle = 'rgba(12,9,48,.82)';
+        const offset = -(time * 18) % 180;
+        for (let i = -1; i < w / 180 + 2; i++) {
+          const x = i * 180 + offset;
+          const bh = 70 + (Math.abs(i * 67) % 95);
+          ctx.fillRect(x, ground - bh - 26, 130, bh);
+          ctx.fillStyle = 'rgba(102,242,255,.12)';
+          for (let wx = x + 18; wx < x + 112; wx += 23) {
+            for (let wy = ground - bh - 8; wy < ground - 38; wy += 25) {
+              if ((wx + wy + i) % 4 > 1) ctx.fillRect(wx, wy, 8, 3);
+            }
+          }
+          ctx.fillStyle = 'rgba(12,9,48,.82)';
+        }
+        ctx.restore();
+      }
+
+      function drawGround() {
+        ctx.fillStyle = '#09051e';
+        ctx.fillRect(0, ground, w, h - ground);
+        ctx.fillStyle = '#66f2ff';
+        ctx.shadowColor = '#66f2ff';
+        ctx.shadowBlur = 14;
+        ctx.fillRect(0, ground - 2, w, 2);
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(102,242,255,.14)';
+        ctx.lineWidth = 1;
+        const grid = (time * speed * .55) % 70;
+        for (let x = -grid; x < w + 70; x += 70) {
+          ctx.beginPath();
+          ctx.moveTo(x, ground);
+          ctx.lineTo(x - 32, h);
+          ctx.stroke();
+        }
+      }
+
+      function drawRunner() {
+        const x = runner.x, y = runner.y;
+        ctx.save();
+        ctx.translate(x + runner.w / 2, y + runner.h / 2);
+        ctx.shadowColor = '#66f2ff';
+        ctx.shadowBlur = 18;
+
+        ctx.fillStyle = '#dffcff';
+        ctx.beginPath();
+        ctx.roundRect(-18, -30, 36, 43, 10);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#1b174a';
+        ctx.beginPath();
+        ctx.arc(-2, -25, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#66f2ff';
+        ctx.fillRect(-10, -29, 18, 5);
+
+        const gait = runner.grounded ? Math.sin(runner.frame) * 9 : 4;
+        ctx.strokeStyle = '#eefaff';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-9, 9);
+        ctx.lineTo(-11 - gait, 31);
+        ctx.moveTo(9, 9);
+        ctx.lineTo(13 + gait, 31);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawObstacles() {
+        for (const o of obstacles) {
+          ctx.save();
+          ctx.shadowColor = '#ff4fc7';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = '#ff4fc7';
+          if (o.type === 'cone') {
+            ctx.beginPath();
+            ctx.moveTo(o.x + o.w / 2, o.y);
+            ctx.lineTo(o.x + o.w, o.y + o.h);
+            ctx.lineTo(o.x, o.y + o.h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#09051e';
+            ctx.fillRect(o.x + 8, o.y + 29, o.w - 16, 5);
+          } else if (o.type === 'barrier') {
+            ctx.fillRect(o.x, o.y + 14, o.w, o.h - 14);
+            ctx.fillStyle = '#09051e';
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(o.x + 5, o.y + 20, o.w - 10, o.h - 26);
+            ctx.clip();
+            ctx.strokeStyle = '#ffe66d';
+            ctx.lineWidth = 7;
+            for (let x = o.x - 20; x < o.x + o.w + 20; x += 18) {
+              ctx.beginPath();
+              ctx.moveTo(x, o.y + o.h);
+              ctx.lineTo(x + 24, o.y + 12);
+              ctx.stroke();
+            }
+            ctx.restore();
+          } else {
+            ctx.fillRect(o.x, o.y, o.w, o.h);
+            ctx.fillStyle = '#09051e';
+            ctx.fillRect(o.x + 8, o.y + 20, o.w - 16, 7);
+            ctx.fillRect(o.x + 8, o.y + 48, o.w - 16, 7);
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawCrystals() {
+        for (const c of crystals) {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.scale(.55 + Math.abs(Math.sin(c.spin)) * .45, 1);
+          ctx.rotate(c.spin * .18);
+          ctx.shadowColor = '#ffe66d';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = '#ffe66d';
+          ctx.beginPath();
+          ctx.moveTo(0, -c.r);
+          ctx.lineTo(c.r * .72, 0);
+          ctx.lineTo(0, c.r);
+          ctx.lineTo(-c.r * .72, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawParticles() {
+        for (const p of particles) {
+          ctx.globalAlpha = Math.max(0, p.life / p.max);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+          e.preventDefault();
+          jump();
+        }
+      });
+      canvas.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
+      startButton.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (gatePending) showRewardedAd();
+        else start();
+      });
+      setInterval(() => {
+        const now = new Date();
+        const end = new Date(now);
+        end.setHours(24, 0, 0, 0);
+        const remaining = Math.max(0, end - now);
+        const h = Math.floor(remaining / 3600000);
+        const m = Math.floor((remaining % 3600000) / 60000);
+        const s = Math.floor((remaining % 60000) / 1000);
+        eventTime.textContent = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+      }, 1000);
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>
