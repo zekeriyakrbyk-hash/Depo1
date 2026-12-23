@@ -96,7 +96,7 @@ namespace NeonSprint
         }
         public bool UnlockAndEquip(string id,out string result)
         {
-            var item=catalog.Find(x=>x.id.Equals(id,StringComprarison.OrdinallgnoreCase);
+            var item=catalog.Find(x=>x.id.Equals(id,StringComparison.OrdinalIgnoreCase));
             if(item==null){result="Ürün bulunamadı.";return false;}
             if(owned.Contains(id)){Equip(item);result=item.title+" giydirildi.";return true;}
             int price=HighestLevel>=item.level?item.cost:item.earlyCost;
@@ -124,8 +124,8 @@ namespace NeonSprint
         public void SetAppearance(string gender,string face,string hair)
         {
             look.gender=gender=="male"?"male":"female";
-            look.face=new[]{"light","medium","warm","deep"}.Contains(face)?face:"medium";
-            look.hair=new[]{"short","long","curly"}.Contains(hair)?hair:"short";
+            look.face=Array.IndexOf(new[]{"light","medium","warm","deep"},face)>=0?face:"medium";
+            look.hair=Array.IndexOf(new[]{"short","long","curly"},hair)>=0?hair:"short";
             Save();Notify();
         }
         void Equip(CosmeticItem item){SetSlot(item.slot,item.id);if(trial!=null&&trial.slot==item.slot)trial=null;Save();Notify();}
