@@ -19,7 +19,7 @@ namespace NeonSprint
         State state=State.Menu;
         float score,elapsed,speed,spawn,invulnerable;
         int lives,gems,level=1,best;
-        void Awake(){if(!runner)runner=FindObjectOfType<NeonRunnerController>();if(!store)store=FindObjectOfType<NeonCosmeticStore>();best=PlayerPrefs.GetInt("neon-sprint-3d-best",0);}
+        void Awake(){if(!runner)runner=FindAnyObjectByType<NeonRunnerController>();if(!store)store=FindObjectOfType<NeonCosmeticStore>();best=PlayerPrefs.GetInt("neon-sprint-3d-best",0);}
         void Start(){if(runner&&store)runner.ApplyAppearance(store.Appearance);}
         public void StartRun()
         {
