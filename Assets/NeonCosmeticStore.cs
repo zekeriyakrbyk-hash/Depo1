@@ -96,7 +96,7 @@ namespace NeonSprint
         }
         public bool UnlockAndEquip(string id,out string result)
         {
-            var item=catalog.Find(x=>x.id==id);
+            var item=catalog.Find(x=>x.id.Equals(id,StringComprarison.OrdinallgnoreCase);
             if(item==null){result="Ürün bulunamadı.";return false;}
             if(owned.Contains(id)){Equip(item);result=item.title+" giydirildi.";return true;}
             int price=HighestLevel>=item.level?item.cost:item.earlyCost;
